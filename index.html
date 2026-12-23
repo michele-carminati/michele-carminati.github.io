@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" class="hx">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michele Carminati</title>
+<meta name="claude:search" content="Academic homepage of a cybersecurity professor, with news, research areas, the laboratory, a searchable publication list, projects, courses, thesis information and contacts. Terminal look on dark navy: the portrait is drawn with hex digits, headings are shell commands and a small command line navigates the page. Also known as a personal website or faculty page.">
+<meta name="description" content="Michele Carminati, Associate Professor at Politecnico di Milano (DEIB). Research on cybersecurity and Artificial Intelligence.">
+<style>
+@font-face{font-family:"Fira Sans";src:url(fonts/fira-sans-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(fonts/fira-sans-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(fonts/fira-sans-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a2b);--ink:light-dark(#1b2430,#dfe7ee);--navy:light-dark(#102c53,#cfe3ee);--soft:light-dark(#4b5866,#a5b4c2);--link:light-dark(#2b6382,#8dc3dc);--hero:light-dark(#8db9cd,#173a5c);--disc:light-dark(#bad5e1,#25527a);--pale:light-dark(#e8f1f5,#122840);--line:light-dark(#c9d9e2,#2b4560);--foot:#102c53}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+h1,h2,h3{color:var(--navy);line-height:1.12;margin:0;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:24px}h3{font-size:19px;line-height:1.3}
+p{margin:0 0 12px;max-width:68ch}ul{margin:0;padding:0;list-style:none}
+.band{padding:clamp(40px,5vw,68px) max(5vw,16px)}.in{max-width:1120px;margin:auto}.pale{background:var(--pale)}.soft{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@font-face{font-family:"Fira Mono";src:url(fonts/fira-mono-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fira Mono";src:url(fonts/fira-mono-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root.hx,:root.hx[data-theme=light],:root.hx[data-theme=dark]{color-scheme:dark;--bg:#0b1d36;--ink:#d5e3ec;--navy:#eef7fb;--soft:#9db4c6;--link:#8db9cd;--hero:#0b1d36;--disc:#1c3d63;--pale:#102c53;--line:#2a4a70;--foot:#071427;--hot:#ff8f7d;--mono:"Fira Mono",ui-monospace,Menlo,Consolas,monospace}
+.hx h1,.hx h2,.hx h3,.hx nav a,.hx .y,.hx .news b,.hx .bar button,.hx .links a,.hx .crew b,.hx .award{font-family:var(--mono);font-weight:700}
+.hx nav a,.hx .links a,.hx .bar button{font-weight:400;font-size:15px}
+.hx h2{font-size:clamp(23px,3vw,30px)}.hx h2::before{content:"$ ";color:var(--hot)}.hx h3{font-size:17px}.hx .areas h3,.hx .proj h3{color:var(--link)}
+.hx .news p b{font-family:inherit;font-weight:600}
+.hx header .in{grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:40px}
+.hx h1{font-size:clamp(32px,4.4vw,46px)}.hx header .role{font-size:18px}.hx header p{color:var(--ink);font-size:17px}
+.hx .links a,.hx .links a:first-child{border:1px solid var(--line);border-radius:0;background:none;color:var(--link);padding:0 12px}.hx .links a:hover{background:var(--link);color:var(--bg)}
+.hx .face{aspect-ratio:auto}.hx .face::before{content:none}.hx .shot{position:relative;aspect-ratio:1;overflow:hidden}
+.hx .face img{position:absolute;inset:0;border-radius:0;transition:opacity .5s}.hx .face .real{opacity:0}.hx .face.on .real{opacity:1}
+.hx .face button{margin-top:10px;min-height:44px;padding:0;border:0;background:none;color:var(--soft);font:15px var(--mono);cursor:pointer;text-align:left}.hx .face button:hover{color:var(--navy)}
+.hx .term{margin-top:24px;border:1px solid var(--line);background:#071427;font:15px/1.5 var(--mono);padding:10px 14px}
+.hx #out{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft);max-height:200px;overflow-y:auto}.hx #out:empty{display:none}
+.hx .term form{display:flex;gap:9px;align-items:center;margin:0}.hx .term label{color:var(--link);flex:none}
+.hx .term input{flex:1;min-height:44px;border:0;background:none;color:var(--navy);font:16px var(--mono);caret-color:var(--hot);outline:0;padding:0}.hx .term:focus-within{border-color:var(--link)}.hx input::placeholder{color:#7e98ad}
+.hx .bar button,.hx .bar input{border-radius:0;border-width:1px}.hx .bar button[aria-pressed=true]{background:var(--link);border-color:var(--link);color:var(--bg)}
+.hx .bar input{font-family:var(--mono)}.hx .award{border-radius:0;background:none;padding:0;color:var(--hot);font-size:14px;font-weight:400}.hx .award::before{content:"[+] "}
+.hx #lab{background:#1a3b62}.hx #lab p{color:var(--ink)}.hx #lab a{color:var(--link)}.hx .crew b{color:var(--link)}
+.hx .dots{list-style:"> "}
+@media(max-width:900px){.hx header .in{grid-template-columns:minmax(0,1fr) minmax(0,270px);gap:28px}}
+@media(max-width:640px){.hx header .in{grid-template-columns:minmax(0,1fr);gap:24px}.hx .face{width:100%;max-width:360px}}
+</style>
+</head>
+<body>
+<style>
+nav{position:sticky;top:0;z-index:2;padding:0 max(5vw - 12px,4px);background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:4px;overflow-x:auto;max-width:1144px;margin:auto}
+nav a{flex:none;padding:13px 12px;color:var(--navy);text-decoration:none;font-size:16px}nav a:hover{text-decoration:underline}
+</style>
+<nav aria-label="Sections"><div><a href="#news">News</a><a href="#research">Research</a><a href="#lab">Lab</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#teaching">Teaching</a><a href="#theses">Theses</a><a href="#contact">Contact</a></div></nav>
+<main>
+<style>
+header{background:var(--hero);overflow:hidden;position:relative}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:center;position:relative}
+header .in>div:first-child{position:relative;z-index:1}header p{color:var(--navy);font-size:18px}h1{font-size:clamp(38px,5.4vw,52px);line-height:1.05;margin-bottom:12px}
+header .role{font-size:21px;line-height:1.4;margin-bottom:20px}
+.face{position:relative;aspect-ratio:1}.face::before{content:"";position:absolute;inset:-26%;border-radius:50%;background:var(--disc)}
+.face img{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--navy);border-radius:22px;color:var(--navy);text-decoration:none;font-size:16px}
+.links a:hover{background:var(--navy);color:var(--hero)}.links a:first-child{background:var(--navy);color:light-dark(#fff,#0c1a2b)}
+@media(max-width:900px){header .in{grid-template-columns:minmax(0,1fr) 210px;gap:44px;align-items:start}}
+@media(max-width:640px){header .in{grid-template-columns:minmax(0,1fr);gap:44px}.face{width:min(56vw,220px);order:-1}.face::before{inset:-16%}}
+</style>
+<header class="band"><div class="in">
+<div><h1>Michele Carminati</h1>
+<p class="role">Associate Professor, Politecnico di Milano<br>Dipartimento di Elettronica, Informazione e Bioingegneria (DEIB)</p>
+<p>I work on cybersecurity and Artificial Intelligence: how AI can help detect and analyze threats, and how AI systems themselves can be attacked and protected. I am part of the System Security group at <a href="#lab" style="color:inherit">NECSTLab</a>.</p>
+<div class="links"><a href="mailto:michele.carminati@polimi.it">michele.carminati@polimi.it</a><a href="https://scholar.google.it/citations?user=qDUzIZgAAAAJ&amp;hl=en">Google Scholar</a><a href="https://www.scopus.com/authid/detail.uri?authorId=8932184600">Scopus</a><a href="https://orcid.org/0000-0001-8284-6074">ORCID</a><a href="https://dblp.org/pid/145/1618.html">DBLP</a></div>
+<div class="term"><div id="out" role="log"></div><form id="tf"><label for="cmd">guest@necst:~$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="try: help"></form></div></div>
+<div class="face" id="face"><div class="shot"><img src="portrait.png" alt="Portrait of Michele Carminati drawn with the hexadecimal digits of the photo file" width="1248" height="1240"><img class="real" src="photo.jpg" alt="" width="650" height="650"></div><button type="button" id="dec" aria-pressed="false">$ xxd photo.jpg | decode</button></div>
+</div></header>
+
+<style>
+.news li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;padding:14px 0;border-top:1px solid var(--line)}
+.news li:last-child{border-bottom:1px solid var(--line)}.news b{color:var(--navy);font-weight:600}.news p{margin:0;max-width:80ch}
+</style>
+<section class="band" id="news"><div class="in"><h2 aria-label="News">tail news.log</h2><ul class="news">
+<li><b>2027</b><p><b>Hidden in Plain Signs</b>, on sticker attacks against the traffic sign recognition of production cars, will appear at NDSS 2027.</p></li>
+<li><b>2027</b><p><b>LibSeeker</b>, on identifying third-party libraries in statically linked binaries, will appear at ACM ASIA CCS 2027.</p></li>
+<li><b>2026</b><p>Our paper <a href="https://doi.org/10.1109/SP63933.2026.00123">On the (In)Security of Loading Machine Learning Models</a> received a Distinguished Artifact Award at IEEE S&amp;P 2026.</p></li>
+<li><b>2026</b><p>I received a <a href="https://www.sigsac.org/ccs/CCS2026/program/awards.html">Top Reviewers Award</a> at ACM CCS 2026.</p></li>
+<li><b>2026</b><p>I joined the editorial boards of the Journal of Computer Security and Scientific Reports as Associate Editor.</p></li>
+</ul></div></section>
+
+<style>
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 44px}
+.areas p{margin:8px 0 0}
+</style>
+<section class="band pale" id="research"><div class="in"><h2 aria-label="Research">ls research/</h2><div class="areas">
+<div><h3>Security of AI systems</h3><p>Attacks and defenses for AI models and for the frameworks and hubs used to share them: evasion, backdoors, prompt injection, data leakage, and the security and privacy of federated learning.</p></div>
+<div><h3>Cyber threat intelligence</h3><p>Using AI to extract attackers' tactics, techniques, and procedures from reports, to analyze underground forums, and to assess and score vulnerabilities.</p></div>
+<div><h3>Financial fraud and money laundering</h3><p>Systems that detect fraudulent transactions and support analysts, and the study of attackers who try to evade or poison them.</p></div>
+<div><h3>Automotive and cyber-physical systems</h3><p>Intrusion detection for in-vehicle networks, attacks on vehicles and their perception systems, and protection of industrial robots, air traffic control, and space systems.</p></div>
+<div><h3>Malware and binary analysis</h3><p>Evasive malware and packers, AI-based reverse engineering of binaries, and the security of operating system mechanisms.</p></div>
+<div><h3>Large-scale security studies</h3><p>Measuring the security and privacy of real systems: database services, mobile and digital health apps, IoT devices, and age verification on websites.</p></div>
+</div></div></section>
+
+<style>
+#lab{background:var(--hero)}#lab p,#lab a{color:var(--navy)}
+#lab .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px 56px;align-items:center}
+#lab h2{margin-bottom:6px}#lab .sub{margin:0 0 18px;font-size:19px}
+.crew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
+.crew li{color:var(--navy);line-height:1.35}.crew b{display:block;font-size:44px;line-height:1.1;font-weight:600}
+</style>
+<section class="band" id="lab"><div class="in">
+<div><h2 aria-label="NECSTLab">whois necstlab</h2><p class="sub">System Security group, DEIB, Politecnico di Milano</p>
+<p>I do my research in the security group of NECSTLab, coordinated by Stefano Zanero. We build attacks to understand how real systems fail, and then design defenses for them, often using data and machine learning.</p>
+<p>The lab is also where our Ph.D. and M.Sc. students work on their theses. See the <a href="https://necst.it/">NECSTLab website</a> and the <a href="https://www.deib.polimi.it/eng/deib-labs/details/23">DEIB page of the lab</a>.</p></div>
+<ul class="crew"><li><b>3+</b>professors</li><li><b>2</b>full-time researchers</li><li><b>10</b>Ph.D. students</li><li><b>30+</b>M.Sc. students</li></ul>
+</div></section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.bar button{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:none;color:var(--navy);font:inherit;font-size:16px;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--bg)}
+.bar input{flex:1 1 220px;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.pubs li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.pubs li[hidden]{display:none}.pubs .y{color:var(--navy);font-weight:600}.pubs p{margin:3px 0 0;max-width:86ch;font-size:16px}
+.pubs h3{font-size:18px}.pubs h3 a{color:inherit;text-decoration-color:var(--line)}.pubs h3 a:hover{text-decoration-color:currentColor}
+.pubs strong{font-weight:600;color:var(--navy)}.award{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:12px;background:var(--disc);color:var(--navy);font-size:15px}
+@media(max-width:600px){.pubs li,.news li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="band" id="publications"><div class="in"><h2 aria-label="Publications">ls publications/</h2>
+<div class="bar" id="bar" hidden>
+<button type="button" data-k="selected" aria-pressed="false">Selected (12)</button>
+<button type="button" data-k="all" aria-pressed="false">All (78)</button>
+<button type="button" data-k="journal" aria-pressed="false">Journals (22)</button>
+<button type="button" data-k="conference" aria-pressed="false">Conferences (43)</button>
+<button type="button" data-k="workshop" aria-pressed="false">Workshops and posters (9)</button>
+<button type="button" data-k="preprint" aria-pressed="false">Preprints (4)</button>
+<input id="q" type="search" placeholder="Search" aria-label="Search publications"></div>
+<p class="soft" id="count" role="status"></p>
+<ul class="pubs" id="pubs">
+<li data-k="conference"><span class="y">2027</span><div><h3>Layout Is Not Enough: Towards Automatic Recognition of C++ Objects in Optimized Binaries</h3><p>Marco D’Amico, Juri Sacchetta, Samuele Negrini, <strong>Michele Carminati</strong>, Stefano Zanero, Mario Polino, Lorenzo Binosi</p><p class="soft"><em>ITASEC 2027, to appear</em></p></div></li>
+<li data-k="conference"><span class="y">2027</span><div><h3>ARGUS: A Framework for Multi-Source Cyber Threat Intelligence Collection and Characterization</h3><p>Lorenzo Bossi, Antonio Maci, Francesco Panebianco, Attilio Polito, Biagio Marra, Stefano Longari, Stefano Zanero, <strong>Michele Carminati</strong></p><p class="soft"><em>ITASEC 2027, to appear</em></p></div></li>
+<li data-k="conference selected"><span class="y">2027</span><div><h3>Hidden in Plain Signs: Realistic Sticker Attacks on Production Traffic Sign Recognition Systems</h3><p>Luigi Bruzzese, Francesco Panebianco, Tatsuya Mori, <strong>Michele Carminati</strong>, Stefano Zanero, Stefano Longari</p><p class="soft"><em>NDSS 2027, to appear</em></p></div></li>
+<li data-k="conference"><span class="y">2027</span><div><h3>LibSeeker: Compilation Unit-Aware Library Identification for Statically Linked Binaries</h3><p>Marco D’Amico, <strong>Michele Carminati</strong>, Stefano Zanero, Lorenzo Binosi</p><p class="soft"><em>ACM ASIA CCS 2027, to appear</em></p></div></li>
+<li data-k="journal"><span class="y">2026</span><div><h3><a href="https://doi.org/10.1109/MNET.2025.3622755">SHIELDED: A Network-Aware Approach for Secure and Trustworthy Federated Learning</a></h3><p>Jacopo Talpini, Marco Di Gennaro, <strong>Michele Carminati</strong>, Marco Savi, Francesco Malandrino</p><p class="soft"><em>IEEE Network</em></p></div></li>
+<li data-k="journal"><span class="y">2026</span><div><h3><a href="https://doi.org/10.1109/ACCESS.2026.3693997">Evaluating Threats and Proposing Evidence-Based Recommendations for Mobile Digital Therapeutics Applications</a></h3><p>Marco Balossini, Dario A. Gervasio, Enrico G. Caiani, Stefano Zanero, <strong>Michele Carminati</strong>, Stefano Longari</p><p class="soft"><em>IEEE Access</em></p></div></li>
+<li data-k="journal"><span class="y">2026</span><div><h3><a href="https://doi.org/10.1145/3846178">Evasion Games: Dissecting Malware Evasive Techniques Across Packers, Sandboxes, and Debuggers</a></h3><p>Daniele Mammone, Francesco Sidoti Migliore, Stefano Longari, <strong>Michele Carminati</strong>, Stefano Zanero, Mario Polino</p><p class="soft"><em>ACM Transactions on Privacy and Security</em></p></div></li>
+<li data-k="conference"><span class="y">2026</span><div><h3><a href="https://doi.org/10.5220/0014707500004070">A Study on the Security Risks of Model Sharing in Federated Learning Systems</a></h3><p>Francesco Pastore, Marco Di Gennaro, Stefano Zanero, <strong>Michele Carminati</strong></p><p class="soft"><em>BIOSTEC 2026</em></p></div></li>
+<li data-k="conference"><span class="y">2026</span><div><h3><a href="https://ceur-ws.org/Vol-4198/paper21.pdf">Enhancing CTI Awareness of Small and Medium Enterprises with LLMs and Knowledge Graphs</a></h3><p>Francesco Panebianco, Nicolò Amigoni, Gabriele Ruini, Tommaso Paladini, Stefano Longari, Stefano Zanero, <strong>Michele Carminati</strong></p><p class="soft"><em>ITASEC 2026</em></p></div></li>
+<li data-k="conference selected"><span class="y">2026</span><div><h3><a href="https://doi.org/10.1109/SP63933.2026.00123">On the (In)Security of Loading Machine Learning Models</a></h3><p>Gabriele Digregorio, Marco Di Gennaro, Stefano Zanero, Stefano Longari, <strong>Michele Carminati</strong></p><p class="soft"><em>IEEE S&amp;P 2026</em></p><span class="award">Distinguished Artifact Award</span></div></li>
+<li data-k="conference"><span class="y">2026</span><div><h3><a href="https://doi.org/10.1007/978-981-92-6843-6_33">A Security Analysis and Lightweight Hybrid IDS for the CubeSat Space Protocol over CAN</a></h3><p>Giulia Cornetta, Daniele Mammone, Davide Avanzi, Mariagrazia Bibiano, <strong>Michele Carminati</strong>, Stefano Zanero, Stefano Longari</p><p class="soft"><em>ICICS 2026</em></p></div></li>
+<li data-k="conference"><span class="y">2026</span><div><h3><a href="https://www.usenix.org/conference/usenixsecurity26/presentation/lavermicocca">X-rated Compliance Theater: An Empirical Evaluation of European Age Verification Systems in Adult Websites</a></h3><p>Simone Lavermicocca, <strong>Michele Carminati</strong>, Stefano Longari</p><p class="soft"><em>USENIX Security 2026</em></p></div></li>
+<li data-k="preprint"><span class="y">2026</span><div><h3><a href="https://arxiv.org/abs/2606.19023">Lifecycle-Aware Dynamic Analysis for Secure ML Model Execution</a></h3><p>Gabriele Digregorio, Marco Di Gennaro, Francesco Pastore, Stefano Zanero, Stefano Longari, <strong>Michele Carminati</strong></p><p class="soft"><em>arXiv</em></p></div></li>
+<li data-k="preprint"><span class="y">2026</span><div><h3><a href="https://arxiv.org/abs/2608.23185">Towards Automated Cyber Threat Intelligence Elicitation in Underground Forums</a></h3><p>Lorenzo Bossi, Federico Saccani, Francesco Panebianco, Antonio Maci, Stefano Zanero, Stefano Longari, <strong>Michele Carminati</strong></p><p class="soft"><em>arXiv</em></p></div></li>
+<li data-k="journal"><span class="y">2025</span><div><h3><a href="https://doi.org/10.1109/TETC.2024.3390435">Janus: A Trusted Execution Environment Approach for Attack Detection in Industrial Robot Controllers</a></h3><p>Stefano Longari, Jacopo Jannone, Mario Polino, <strong>Michele Carminati</strong>, Andrea Maria Zanchettin, Mara Tanelli, Stefano Zanero</p><p class="soft"><em>IEEE Transactions on Emerging Topics in Computing</em></p></div></li>
+<li data-k="journal"><span class="y">2025</span><div><h3><a href="https://doi.org/10.1016/J.COSE.2025.104341">Evaluating the potential of quantum machine learning in cybersecurity: A case-study on PCA-based intrusion detection systems</a></h3><p>Armando Bellante, Tommaso Fioravanti, <strong>Michele Carminati</strong>, Stefano Zanero, Alessandro Luongo</p><p class="soft"><em>Computers &amp; Security</em></p></div></li>
+<li data-k="journal"><span class="y">2025</span><div><h3><a href="https://doi.org/10.1145/3737294">Assessing the Resilience of Automotive Intrusion Detection Systems to Adversarial Manipulation</a></h3><p>Stefano Longari, Paolo Cerracchio, <strong>Michele Carminati</strong>, Stefano Zanero</p><p class="soft"><em>ACM Transactions on Cyber-Physical Systems</em></p></div></li>
+<li data-k="journal"><span class="y">2025</span><div><h3><a href="https://doi.org/10.1145/3759456">Swarm: A Distributed Ledger-based Framework to Enhance Air Traffic Control Security Using ADS-B Protocol</a></h3><p>Gabriele Digregorio, Edoardo Saputelli, Stefano Longari, <strong>Michele Carminati</strong>, Stefano Zanero</p><p class="soft"><em>ACM Transactions on Privacy and Security</em></p></div></li>
+<li data-k="journal"><span class="y">2025</span><div><h3><a href="https://doi.org/10.1145/3765521">Highliner: Enhancing Binary Analysis through NLP-Based Instruction-Level Detection of C++ Inline Functions</a></h3><p>Lorenzo Dall’Aglio, Lorenzo Binosi, <strong>Michele Carminati</strong>, Stefano Zanero, Mario Polino</p><p class="soft"><em>ACM Transactions on Privacy and Security</em></p></div></li>
+<li data-k="journal"><span class="y">2025</span><div><h3><a href="https://doi.org/10.1109/ACCESS.2025.3641035">A Secure and Trustworthy Federated Learning Platform as a Service Model for Stroke Management in European Clinical Centers</a></h3><p>Diogo Reis Santos, Albert Sund Aillet, Antonio Boiano, Marco Di Gennaro, Riccardo Taiello, Usevalad Milasheuski, Lorenzo Giusti, Matilde Carvalho Costa, Mattia Brambilla, Paolo Cacace, Rodrigo Lopes De Almeida, Simone Buranti, Alessandro E. C. Redondi, <strong>Michele Carminati</strong>, Monica Nicoli, Sanaz Kianoush, Stefano Savazzi, Stefano Zanero, Luigi Serio</p><p class="soft"><em>IEEE Access</em></p></div></li>
+<li data-k="conference"><span class="y">2025</span><div><h3><a href="https://ceur-ws.org/Vol-3962/paper14.pdf">Guessing As A Service: Large Language Models Are Not Yet Ready For Vulnerability Detection</a></h3><p>Francesco Panebianco, Andrea Isgrò, Stefano Longari, Stefano Zanero, <strong>Michele Carminati</strong></p><p class="soft"><em>ITASEC 2025</em></p></div></li>
+<li data-k="conference"><span class="y">2025</span><div><h3><a href="https://ceur-ws.org/Vol-3962/paper24.pdf">A Deep Learning Approach for False Data Injection Attacks Detection in Smart Water Infrastructure</a></h3><p>Davide Giannubilo, Tommaso Giorgeschi, <strong>Michele Carminati</strong>, Stefano Zanero, Stefano Longari</p><p class="soft"><em>ITASEC 2025</em></p></div></li>
+<li data-k="conference"><span class="y">2025</span><div><h3><a href="https://ceur-ws.org/Vol-3962/paper25.pdf">Micro-Mobility Security: A Holistic Approach via Mobile App Analysis</a></h3><p>Marco Balossini, <strong>Michele Carminati</strong>, Stefano Zanero, Stefano Longari</p><p class="soft"><em>ITASEC 2025</em></p></div></li>
+<li data-k="conference"><span class="y">2025</span><div><h3><a href="https://doi.org/10.1007/978-3-031-92886-4_10">How Stealthy is Stealthy? Studying the Efficacy of Black-Box Adversarial Attacks in the Real World</a></h3><p>Francesco Panebianco, Mario D’Onghia, Stefano Zanero, <strong>Michele Carminati</strong></p><p class="soft"><em>IFIP SEC 2025</em></p></div></li>
+<li data-k="conference"><span class="y">2025</span><div><h3><a href="https://doi.org/10.1007/978-3-031-97623-0_16">PackHero: A Scalable Graph-Based Approach for Efficient Packer Identification</a></h3><p>Marco Di Gennaro, Mario D’Onghia, Mario Polino, Stefano Zanero, <strong>Michele Carminati</strong></p><p class="soft"><em>DIMVA 2025</em></p></div></li>
+<li data-k="conference"><span class="y">2025</span><div><h3><a href="https://doi.org/10.1007/978-3-031-97623-0_12">Linux Hurt Itself in Its Confusion! Exploiting Out-of-Memory Killer for Confusion Attacks via Heuristic Manipulation</a></h3><p>Lorenzo Bossi, Daniele Mammone, <strong>Michele Carminati</strong>, Stefano Zanero, Stefano Longari</p><p class="soft"><em>DIMVA 2025</em></p></div></li>
+<li data-k="conference"><span class="y">2025</span><div><h3><a href="https://doi.org/10.56553/POPETS-2025-0145">TimberStrike: Dataset Reconstruction Attack Revealing Privacy Leakage in Federated Tree-Based Systems</a></h3><p>Marco Di Gennaro, Giovanni De Lucia, Stefano Longari, Stefano Zanero, <strong>Michele Carminati</strong></p><p class="soft"><em>Proceedings on Privacy Enhancing Technologies (PoPETs)</em></p></div></li>
+<li data-k="conference selected"><span class="y">2025</span><div><h3><a href="https://www.usenix.org/conference/usenixsecurity25/presentation/buechel">SoK: Automated TTP Extraction from CTI Reports - Are We There Yet?</a></h3><p>Marvin Büchel, Tommaso Paladini, Stefano Longari, <strong>Michele Carminati</strong>, Stefano Zanero, Hodaya Binyamini, Gal Engelberg, Dan Klein, Giancarlo Guizzardi, Marco Caselli, Andrea Continella, Maarten van Steen, Andreas Peter, Thijs van Ede</p><p class="soft"><em>USENIX Security 2025</em></p></div></li>
+<li data-k="conference"><span class="y">2025</span><div><h3><a href="https://doi.org/10.18653/V1/2025.EMNLP-INDUSTRY.38">AutoCVSS: Assessing the Performance of LLMs for Automated Software Vulnerability Scoring</a></h3><p>Davide Sanvito, Giovanni Arriciati, Giuseppe Siracusano, Roberto Bifulco, <strong>Michele Carminati</strong></p><p class="soft"><em>EMNLP 2025</em></p></div></li>
+<li data-k="workshop"><span class="y">2025</span><div><h3><a href="https://doi.org/10.1007/978-3-031-97623-0_20">FedBlockParadox - A Framework for Simulating and Securing Decentralized Federated Learning</a></h3><p>Gabriele Digregorio, Francesco Bleggi, Federico Caroli, <strong>Michele Carminati</strong>, Stefano Zanero, Stefano Longari</p><p class="soft"><em>DIMVA (poster) 2025</em></p></div></li>
+<li data-k="preprint"><span class="y">2025</span><div><h3><a href="https://arxiv.org/abs/2508.00602">LeakSealer: A Semisupervised Defense for LLMs Against Prompt Injection and Leakage Attacks</a></h3><p>Francesco Panebianco, Stefano Bonfanti, Francesco Trovò, <strong>Michele Carminati</strong></p><p class="soft"><em>arXiv</em></p></div></li>
+<li data-k="journal"><span class="y">2024</span><div><h3><a href="https://doi.org/10.1109/TETC.2023.3268412">CyFence: Securing Cyber-Physical Controllers via Trusted Execution Environment</a></h3><p>Stefano Longari, Alessandro Pozone, Jessica Leoni, Mario Polino, <strong>Michele Carminati</strong>, Mara Tanelli, Stefano Zanero</p><p class="soft"><em>IEEE Transactions on Emerging Topics in Computing</em></p></div></li>
+<li data-k="conference"><span class="y">2024</span><div><h3><a href="https://doi.org/10.1145/3678890.3678930">You Might Have Known It Earlier: Analyzing the Role of Underground Forums in Threat Intelligence</a></h3><p>Tommaso Paladini, Lara Ferro, Mario Polino, Stefano Zanero, <strong>Michele Carminati</strong></p><p class="soft"><em>RAID 2024</em></p></div></li>
+<li data-k="conference"><span class="y">2024</span><div><h3><a href="https://doi.org/10.1007/978-3-031-64171-8_7">Tarallo: Evading Behavioral Malware Detectors in the Problem Space</a></h3><p>Gabriele Digregorio, Salvatore Maccarrone, Mario D’Onghia, Luigi Gallo, <strong>Michele Carminati</strong>, Mario Polino, Stefano Zanero</p><p class="soft"><em>DIMVA 2024</em></p></div></li>
+<li data-k="conference"><span class="y">2024</span><div><h3><a href="https://doi.org/10.5220/0012856200003767">Do You Trust Your Device? Open Challenges in IoT Security Analysis</a></h3><p>Lorenzo Binosi, Pietro Mazzini, Alessandro Sanna, <strong>Michele Carminati</strong>, Giorgio Giacinto, Riccardo Lazzeretti, Stefano Zanero, Mario Polino, Emilio Coppa, Davide Maiorca</p><p class="soft"><em>SECRYPT 2024</em></p></div></li>
+<li data-k="conference"><span class="y">2024</span><div><h3><a href="https://www.ndss-symposium.org/wp-content/uploads/vehiclesec2024-56-paper.pdf">Investigating the Impact of Evasion Attacks Against Automotive Intrusion Detection Systems</a></h3><p>Paolo Cerracchio, Stefano Longari, <strong>Michele Carminati</strong>, Stefano Zanero</p><p class="soft"><em>VehicleSec 2024</em></p></div></li>
+<li data-k="conference"><span class="y">2024</span><div><h3><a href="https://www.ndss-symposium.org/wp-content/uploads/vehiclesec2024-55-paper.pdf">Securing LiDAR Communication through Watermark-based Tampering Detection</a></h3><p>Michele Marazzi, Stefano Longari, <strong>Michele Carminati</strong>, Stefano Zanero</p><p class="soft"><em>VehicleSec 2024</em></p><span class="award">ZOOX AutoDriving Security Award Runner-up</span></div></li>
+<li data-k="conference"><span class="y">2024</span><div><h3><a href="https://doi.org/10.1109/VTC2024-SPRING62846.2024.10683636">Evaluating the Impact of Privacy-Preserving Federated Learning on CAN Intrusion Detection</a></h3><p>Gabriele Digregorio, Elisabetta Cainazzo, Stefano Longari, <strong>Michele Carminati</strong>, Stefano Zanero</p><p class="soft"><em>IEEE VTC Spring 2024</em></p></div></li>
+<li data-k="conference selected"><span class="y">2024</span><div><h3><a href="https://doi.org/10.1145/3658644.3690239">The Illusion of Randomness: An Empirical Analysis of Address Space Layout Randomization Implementations</a></h3><p>Lorenzo Binosi, Gregorio Barzasi, <strong>Michele Carminati</strong>, Stefano Zanero, Mario Polino</p><p class="soft"><em>ACM CCS 2024</em></p></div></li>
+<li data-k="conference"><span class="y">2024</span><div><h3><a href="https://doi.org/10.1109/HEALTHCOM60970.2024.10880750">A Federated Learning Platform as a Service for Advancing Stroke Management in European Clinical Centers</a></h3><p>Diogo Reis Santos, Albert Sund Aillet, Antonio Boiano, Usevalad Milasheuski, Lorenzo Giusti, Marco Di Gennaro, Sanaz Kianoush, Luca Barbieri, Monica Nicoli, <strong>Michele Carminati</strong>, Alessandro E. C. Redondi, Stefano Savazzi, Luigi Serio</p><p class="soft"><em>IEEE HealthCom 2024</em></p></div></li>
+<li data-k="workshop"><span class="y">2024</span><div><h3><a href="https://doi.org/10.1109/WIMOB61911.2024.10770536">A Secure and Trustworthy Network Architecture for Federated Learning Healthcare Applications</a></h3><p>Antonio Boiano, Marco Di Gennaro, Luca Barbieri, <strong>Michele Carminati</strong>, Monica Nicoli, Alessandro Redondi, Usevalad Milasheuski, Sanaz Kianoush, Stefano Savazzi, Albert Sund Aillet, Diogo Reis Santos, Luigi Serio</p><p class="soft"><em>e-HPWAS workshop, WiMob 2024</em></p></div></li>
+<li data-k="workshop"><span class="y">2024</span><div><h3><a href="https://doi.org/10.1109/ICDMW65004.2024.00039">Amatriciana: Exploiting Temporal GNNs for Robust and Efficient Money Laundering Detection</a></h3><p>Marco Di Gennaro, Francesco Panebianco, Marco Pianta, Stefano Zanero, <strong>Michele Carminati</strong></p><p class="soft"><em>IEEE ICDM workshops 2024</em></p></div></li>
+<li data-k="preprint"><span class="y">2024</span><div><h3><a href="https://arxiv.org/abs/2412.20255">An Anomaly Detection System Based on Generative Classifiers for Controller Area Network</a></h3><p>Chunheng Zhao, Stefano Longari, <strong>Michele Carminati</strong>, Pierluigi Pisu</p><p class="soft"><em>arXiv</em></p></div></li>
+<li data-k="journal selected"><span class="y">2023</span><div><h3><a href="https://doi.org/10.1145/3613244">Fraud Detection under Siege: Practical Poisoning Attacks and Defense Strategies</a></h3><p>Tommaso Paladini, Francesco Monti, Mario Polino, <strong>Michele Carminati</strong>, Stefano Zanero</p><p class="soft"><em>ACM Transactions on Privacy and Security</em></p></div></li>
+<li data-k="journal"><span class="y">2023</span><div><h3><a href="https://doi.org/10.1016/J.COSE.2023.103312">BINO: Automatic recognition of inline binary functions from template classes</a></h3><p>Lorenzo Binosi, Mario Polino, <strong>Michele Carminati</strong>, Stefano Zanero</p><p class="soft"><em>Computers &amp; Security</em></p></div></li>
+<li data-k="journal"><span class="y">2023</span><div><h3><a href="https://doi.org/10.1016/J.COSE.2023.103166">CANova: A hybrid intrusion detection framework based on automatic signal classification for CAN</a></h3><p>Alessandro Nichelini, Carlo Alberto Pozzoli, Stefano Longari, <strong>Michele Carminati</strong>, Stefano Zanero</p><p class="soft"><em>Computers &amp; Security</em></p></div></li>
+<li data-k="conference"><span class="y">2023</span><div><h3><a href="https://doi.org/10.1007/978-3-031-43427-3_17">Advancing Fraud Detection Systems Through Online Learning</a></h3><p>Tommaso Paladini, Martino Bernasconi de Luca, <strong>Michele Carminati</strong>, Mario Polino, Francesco Trovò, Stefano Zanero</p><p class="soft"><em>ECML PKDD 2023</em></p></div></li>
+<li data-k="conference"><span class="y">2023</span><div><h3><a href="https://doi.org/10.1007/978-3-031-34671-2_17">HAMLET: A Transformer Based Approach for Money Laundering Detection</a></h3><p>Maria Paola Tatulli, Tommaso Paladini, Mario D’Onghia, <strong>Michele Carminati</strong>, Stefano Zanero</p><p class="soft"><em>CSCML 2023</em></p></div></li>
+<li data-k="conference"><span class="y">2023</span><div><h3><a href="https://doi.org/10.1007/978-3-031-34671-2_24">Evaluating the Robustness of Automotive Intrusion Detection Systems Against Evasion Attacks</a></h3><p>Stefano Longari, Francesco Noseda, <strong>Michele Carminati</strong>, Stefano Zanero</p><p class="soft"><em>CSCML 2023</em></p></div></li>
+<li data-k="conference"><span class="y">2023</span><div><h3><a href="https://doi.org/10.1007/978-3-031-34671-2_10">CANdito: Improving Payload-Based Detection of Attacks on Controller Area Networks</a></h3><p>Stefano Longari, Carlo Alberto Pozzoli, Alessandro Nichelini, <strong>Michele Carminati</strong>, Stefano Zanero</p><p class="soft"><em>CSCML 2023</em></p></div></li>
+<li data-k="conference"><span class="y">2023</span><div><h3><a href="https://doi.org/10.1007/978-3-031-35504-2_13">Untangle: Aiding Global Function Pointer Hijacking for Post-CET Binary Exploitation</a></h3><p>Alessandro Bertani, Marco Bonelli, Lorenzo Binosi, <strong>Michele Carminati</strong>, Stefano Zanero, Mario Polino</p><p class="soft"><em>DIMVA 2023</em></p></div></li>
+<li data-k="conference"><span class="y">2023</span><div><h3><a href="https://ceur-ws.org/Vol-3488/paper03.pdf">Task Aware Intrusion Detection for Industrial Robots</a></h3><p>Davide Avanzi, Stefano Longari, Mario Polino, <strong>Michele Carminati</strong>, Andrea Maria Zanchettin, Mara Tanelli, Stefano Zanero</p><p class="soft"><em>ITASEC 2023</em></p></div></li>
+<li data-k="conference"><span class="y">2023</span><div><h3><a href="https://doi.org/10.5220/0011625300003411">Rainfuzz: Reinforcement-Learning Driven Heat-Maps for Boosting Coverage-Guided Fuzzing</a></h3><p>Lorenzo Binosi, Luca Rullo, Mario Polino, <strong>Michele Carminati</strong>, Stefano Zanero</p><p class="soft"><em>ICPRAM 2023</em></p><span class="award">Best Industrial Paper Award</span></div></li>
+<li data-k="workshop"><span class="y">2023</span><div><h3><a href="https://doi.org/10.1007/978-3-031-41326-1_2">The Good, the Bad, and the Binary: An LSTM-Based Method for Section Boundary Detection in Firmware Analysis</a></h3><p>Riccardo Remigio, Alessandro Bertani, Mario Polino, <strong>Michele Carminati</strong>, Stefano Zanero</p><p class="soft"><em>IWSEC 2023</em></p></div></li>
+<li data-k="workshop"><span class="y">2023</span><div><h3><a href="https://doi.org/10.1145/3605764.3623919">Lookin’ Out My Backdoor! Investigating Backdooring Attacks Against DL-driven Malware Detectors</a></h3><p>Mario D’Onghia, Federico Di Cesare, Luigi Gallo, <strong>Michele Carminati</strong>, Mario Polino, Stefano Zanero</p><p class="soft"><em>ACM AISec workshop 2023</em></p></div></li>
+<li data-k="journal selected"><span class="y">2022</span><div><h3><a href="https://doi.org/10.1016/J.COSE.2021.102550">A Systematical and longitudinal study of evasive behaviors in windows malware</a></h3><p>Nicola Galloro, Mario Polino, <strong>Michele Carminati</strong>, Andrea Continella, Stefano Zanero</p><p class="soft"><em>Computers &amp; Security</em></p></div></li>
+<li data-k="journal"><span class="y">2022</span><div><h3><a href="https://doi.org/10.1109/TITS.2021.3123824">GOLIATH: A Decentralized Framework for Data Collection in Intelligent Transportation Systems</a></h3><p>Davide Maffiola, Stefano Longari, <strong>Michele Carminati</strong>, Mara Tanelli, Stefano Zanero</p><p class="soft"><em>IEEE Transactions on Intelligent Transportation Systems</em></p></div></li>
+<li data-k="journal"><span class="y">2022</span><div><h3><a href="https://doi.org/10.1109/ACCESS.2022.3167699">Amaretto: An Active Learning Framework for Money Laundering Detection</a></h3><p>Danilo Labanca, Luca Primerano, Marcus Markland-Montgomery, Mario Polino, <strong>Michele Carminati</strong>, Stefano Zanero</p><p class="soft"><em>IEEE Access</em></p></div></li>
+<li data-k="journal"><span class="y">2022</span><div><h3><a href="https://doi.org/10.1016/J.COSE.2022.102775">Apícula: Static detection of API calls in generic streams of bytes</a></h3><p>Mario D’Onghia, Matteo Salvadore, Benedetto Maria Nespoli, <strong>Michele Carminati</strong>, Mario Polino, Stefano Zanero</p><p class="soft"><em>Computers &amp; Security</em></p></div></li>
+<li data-k="conference"><span class="y">2022</span><div><h3><a href="https://ceur-ws.org/Vol-3260/paper10.pdf">A Natural Language Processing Approach for Financial Fraud Detection</a></h3><p>Javier Fernández Rodríguez, Michele Papale, <strong>Michele Carminati</strong>, Stefano Zanero</p><p class="soft"><em>ITASEC 2022</em></p></div></li>
+<li data-k="conference selected"><span class="y">2022</span><div><h3><a href="https://doi.org/10.1145/3548606.3560618">CANflict: Exploiting Peripheral Conflicts for Data-Link Layer Attacks on Automotive Networks</a></h3><p>Alvise de Faveri Tron, Stefano Longari, <strong>Michele Carminati</strong>, Mario Polino, Stefano Zanero</p><p class="soft"><em>ACM CCS 2022</em></p><span class="award">Best Paper Honorable Mention</span></div></li>
+<li data-k="journal selected"><span class="y">2021</span><div><h3><a href="https://doi.org/10.1109/TNSM.2020.3038991">CANnolo: An Anomaly Detection System Based on LSTM Autoencoders for Controller Area Network</a></h3><p>Stefano Longari, Daniel Humberto Nova Valcarcel, Mattia Zago, <strong>Michele Carminati</strong>, Stefano Zanero</p><p class="soft"><em>IEEE Transactions on Network and Service Management</em></p></div></li>
+<li data-k="journal"><span class="y">2020</span><div><h3><a href="https://doi.org/10.1016/j.dib.2020.105149">ReCAN – Dataset for reverse engineering of Controller Area Networks</a></h3><p>Mattia Zago, Stefano Longari, Andrea Tricarico, <strong>Michele Carminati</strong>, Manuel Gil Pérez, Gregorio Martínez Pérez, Stefano Zanero</p><p class="soft"><em>Data in Brief</em></p></div></li>
+<li data-k="conference selected"><span class="y">2020</span><div><h3><a href="https://www.usenix.org/conference/raid2020/presentation/carminati">Evasion Attacks against Banking Fraud Detection Systems</a></h3><p><strong>Michele Carminati</strong>, Luca Santini, Mario Polino, Stefano Zanero</p><p class="soft"><em>RAID 2020</em></p></div></li>
+<li data-k="conference selected"><span class="y">2020</span><div><h3><a href="https://doi.org/10.1145/3427228.3427660">Constrained Concealment Attacks against Reconstruction-based Anomaly Detectors in Industrial Control Systems</a></h3><p>Alessandro Erba, Riccardo Taormina, Stefano Galelli, Marcello Pogliani, <strong>Michele Carminati</strong>, Stefano Zanero, Nils Ole Tippenhauer</p><p class="soft"><em>ACSAC 2020</em></p></div></li>
+<li data-k="conference"><span class="y">2020</span><div><h3><a href="https://doi.org/10.1145/3427228.3427260">NoSQL Breakdown: A Large-scale Analysis of Misconfigured NoSQL Services</a></h3><p>Dario Ferrari, <strong>Michele Carminati</strong>, Mario Polino, Stefano Zanero</p><p class="soft"><em>ACSAC 2020</em></p></div></li>
+<li data-k="conference"><span class="y">2019</span><div><h3><a href="https://doi.org/10.1109/VNC48660.2019.9062783">A Secure-by-Design Framework for Automotive On-board Network Risk Analysis</a></h3><p>Stefano Longari, Andrea Cannizzo, <strong>Michele Carminati</strong>, Stefano Zanero</p><p class="soft"><em>IEEE VNC 2019</em></p></div></li>
+<li data-k="workshop"><span class="y">2019</span><div><h3><a href="https://doi.org/10.1145/3338499.3357362">CopyCAN: An Error-Handling Protocol based Intrusion Detection System for Controller Area Network</a></h3><p>Stefano Longari, Matteo Penco, <strong>Michele Carminati</strong>, Stefano Zanero</p><p class="soft"><em>ACM CPS-SPC workshop 2019</em></p></div></li>
+<li data-k="journal selected"><span class="y">2018</span><div><h3><a href="https://doi.org/10.1145/3178370">Security Evaluation of a Banking Fraud Analysis System</a></h3><p><strong>Michele Carminati</strong>, Mario Polino, Andrea Continella, Andrea Lanzi, Federico Maggi, Stefano Zanero</p><p class="soft"><em>ACM Transactions on Privacy and Security</em></p></div></li>
+<li data-k="conference"><span class="y">2018</span><div><h3><a href="https://doi.org/10.1007/978-3-319-93411-2_16">ELISA: ELiciting ISA of Raw Binaries for Fine-Grained Code and Data Separation</a></h3><p>Pietro De Nicolao, Marcello Pogliani, Mario Polino, <strong>Michele Carminati</strong>, Davide Quarta, Stefano Zanero</p><p class="soft"><em>DIMVA 2018</em></p></div></li>
+<li data-k="conference"><span class="y">2018</span><div><h3><a href="https://doi.org/10.1007/978-3-319-93411-2_10">FraudBuster: Temporal Analysis and Detection of Advanced Financial Frauds</a></h3><p><strong>Michele Carminati</strong>, Alessandro Baggio, Federico Maggi, Umberto Spagnolini, Stefano Zanero</p><p class="soft"><em>DIMVA 2018</em></p></div></li>
+<li data-k="workshop"><span class="y">2018</span><div><h3><a href="https://doi.org/10.1145/3289239.3289245">SysTaint: Assisting Reversing of Malicious Network Communications</a></h3><p>Gabriele Viglianisi, <strong>Michele Carminati</strong>, Mario Polino, Andrea Continella, Stefano Zanero</p><p class="soft"><em>SSPREW workshop 2018</em></p></div></li>
+<li data-k="journal"><span class="y">2017</span><div><h3><a href="https://doi.org/10.3233/JCS-15773">Prometheus: Analyzing WebInject-based information stealers</a></h3><p>Andrea Continella, <strong>Michele Carminati</strong>, Mario Polino, Andrea Lanzi, Stefano Zanero, Federico Maggi</p><p class="soft"><em>Journal of Computer Security</em></p></div></li>
+<li data-k="conference"><span class="y">2017</span><div><h3><a href="https://doi.org/10.1007/978-3-319-60080-2_17">A Supervised Auto-Tuning Approach for a Banking Fraud Detection System</a></h3><p><strong>Michele Carminati</strong>, Luca Valentini, Stefano Zanero</p><p class="soft"><em>CSCML 2017</em></p></div></li>
+<li data-k="workshop"><span class="y">2017</span><div><h3><a href="https://www.ieee-security.org/TC/SP2017/poster-abstracts/IEEE-SP17_Posters_paper_33.pdf">Detecting WebInjects through Live Memory Inspection</a></h3><p>Nicola Mariani, Andrea Continella, Marcello Pogliani, <strong>Michele Carminati</strong>, Federico Maggi, Stefano Zanero</p><p class="soft"><em>IEEE S&amp;P (poster) 2017</em></p></div></li>
+<li data-k="journal selected"><span class="y">2015</span><div><h3><a href="https://doi.org/10.1016/J.COSE.2015.04.002">BankSealer: A decision support system for online banking fraud analysis and investigation</a></h3><p><strong>Michele Carminati</strong>, Roberto Caron, Federico Maggi, Ilenia Epifani, Stefano Zanero</p><p class="soft"><em>Computers &amp; Security</em></p></div></li>
+<li data-k="workshop"><span class="y">2015</span><div><h3>BankSealer: A Decision Support System For Internet Banking Fraud Analysis and Investigation</h3><p><strong>Michele Carminati</strong>, Roberto Caron, Federico Maggi, Ilenia Epifani, Stefano Zanero</p><p class="soft"><em>DIMVA (poster) 2015</em></p></div></li>
+<li data-k="conference"><span class="y">2014</span><div><h3><a href="https://doi.org/10.1007/978-3-642-55415-5_32">BankSealer: An Online Banking Fraud Analysis and Decision Support System</a></h3><p><strong>Michele Carminati</strong>, Roberto Caron, Federico Maggi, Ilenia Epifani, Stefano Zanero</p><p class="soft"><em>IFIP SEC 2014</em></p><span class="award">Best Student Paper Award</span></div></li>
+</ul></div></section>
+
+<style>
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:0 48px}
+.proj li{padding:16px 0;border-top:1px solid var(--line)}.proj p{margin:4px 0 0;font-size:16px}
+.sub{margin:36px 0 12px}.proj li:last-child{grid-column:1/-1}
+</style>
+<section class="band pale" id="projects"><div class="in"><h2 aria-label="Projects">ls projects/</h2><ul class="proj">
+<li><h3>WASABI</h3><p>Web analysis system with AI on big data. MIMIT, 2025–2027. Local Principal Investigator.</p></li>
+<li><h3>AI-RESCUE</h3><p>Security of AI in multimedia forensics, fraud and anomaly detection, and goal recognition. PNRR SERICS, 2024–2026. Local Principal Investigator.</p></li>
+<li><h3>TRUSTROKE</h3><p>Trustworthy AI for improvement of stroke outcomes. Horizon Europe, 2023–2027. Task Leader for security and privacy design.</p></li>
+<li><h3>Google.org Impact Challenge: Tech for Social Good</h3><p>Funded by Tides Foundation, 2023–2026. Co-Principal Investigator.</p></li>
+<li><h3>Earlier projects</h3><p>SHIELDED and FARE (PRIN, Local Principal Investigator), <a href="https://ramses2020.eu/">RAMSES</a> (H2020, Local Co-Principal Investigator and Project Coordinator 2019–2020), COVERT, SETA, <a href="https://isses.etf.bg.ac.rs/">ISSES</a>, <a href="https://www.protasis.eu/">PROTASIS</a>, TENACE, FACE.</p></li>
+</ul></div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:44px 56px}
+.dots{list-style:disc;padding-left:22px}.dots li{padding:3px 0}.rows li{padding:12px 0;border-top:1px solid var(--line)}.rows p{margin:2px 0 0;font-size:16px}
+</style>
+<section class="band" id="teaching"><div class="in two"><div><h2 aria-label="Teaching">cat teaching.txt</h2><ul class="rows">
+<li><h3>Computer Security</h3><p class="soft">M.Sc., Politecnico di Milano, 2017/18–today</p></li>
+<li><h3>Fondamenti di Informatica</h3><p class="soft">B.Sc., Politecnico di Milano, 2026</p></li>
+<li><h3>Informatica B</h3><p class="soft">B.Sc., Politecnico di Milano, 2023–2026</p></li>
+<li><h3>Advanced Research Topics in Cybersecurity</h3><p class="soft">Ph.D. program, Politecnico di Milano, 2022/23 and 2024/25</p></li>
+<li><h3>Digital Forensics and Cybercrime</h3><p class="soft">M.Sc., Politecnico di Milano and Università Bocconi, teaching assistant, 2020–today</p></li>
+<li><h3>Computer and Network Security</h3><p class="soft">POLIMI Graduate School of Management, 2021–today</p></li>
+</ul></div>
+<div><h2 aria-label="Service">cat service.txt</h2><ul class="rows">
+<li><h3>Associate Editor</h3><p>Journal of Computer Security and Scientific Reports, 2026–today. Journal of Parallel and Distributed Computing, 2024.</p></li>
+<li><h3>Publication Chair</h3><p>DIMVA 2023–2026. Publication Co-Chair, ITASEC 2025.</p></li>
+<li><h3>Program committees</h3><p>ACM CCS 2026–2027, USENIX Security 2027, IEEE EuroS&amp;P 2026–2027, ESORICS 2026–2027, ACM ASIA CCS 2024–2027, RAID 2025–2026, ACSAC 2024–2026, DIMVA 2023–2027, SaTML 2027, IFIP SEC 2027.</p></li>
+</ul></div></div></section>
+
+<section class="band pale" id="theses"><div class="in two"><div><h2 aria-label="Theses">cat theses/README</h2>
+<p>I supervise M.Sc. theses at Politecnico di Milano on the <a href="#research">research topics</a> above, from the security of AI to fraud detection, automotive security, and binary analysis.</p>
+</div><div><p>If you are interested, write to me at <a href="mailto:michele.carminati@polimi.it">michele.carminati@polimi.it</a> with:</p>
+<ul class="dots"><li>the topics you would like to work on, and why</li><li>the security and AI courses you have taken, with grades</li><li>any project or code you want to show</li></ul></div></div></section>
+</main>
+<style>
+footer{background:var(--foot);color:#dce9f0}footer h2{color:#fff}footer a{color:#bad5e1}footer p{margin:0 0 6px}
+</style>
+<footer class="band" id="contact"><div class="in two"><div><h2 aria-label="Contact">finger michele</h2><p><a href="mailto:michele.carminati@polimi.it">michele.carminati@polimi.it</a></p><p>+39 02 2399 4041</p></div>
+<div><p>Politecnico di Milano, DEIB, Building 20</p><p>Via Ponzio 34/5, 20133 Milano, Italy</p><p>Last updated: December 2026</p></div></div></footer>
+<script>
+{
+const bar=document.getElementById('bar'),q=document.getElementById('q'),items=[...document.querySelectorAll('#pubs li')],btns=[...bar.querySelectorAll('button')],count=document.getElementById('count');
+let kind='selected';
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const text=items.map(li=>norm(li.textContent));
+const show=()=>{const words=norm(q.value).split(/\s+/).filter(Boolean);let n=0;
+  items.forEach((li,i)=>{const ok=(kind==='all'||li.dataset.k.split(' ').includes(kind))&&words.every(w=>text[i].includes(w));li.hidden=!ok;n+=ok});
+  btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));
+  count.textContent=n?`${n} ${n===1?'publication':'publications'}`:'No publication matches this search.'};
+btns.forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.k;show()}));
+q.addEventListener('input',()=>{if(q.value&&kind==='selected')kind='all';show()});
+bar.hidden=false;show();
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),face=$('face'),dec=$('dec'),out=$('out'),cmd=$('cmd'),hist=[];let at=0;
+const flip=()=>{const on=face.classList.toggle('on');dec.setAttribute('aria-pressed',on);dec.textContent=on?'$ xxd photo.jpg':'$ xxd photo.jpg | decode'};
+dec.addEventListener('click',flip);
+const secs=['news','research','lab','publications','projects','teaching','theses','contact'];
+const go=s=>$(s).scrollIntoView();
+const grep=w=>{$('q').value=w;document.querySelector('#bar [data-k=all]').click();go('publications');return $('count').textContent};
+const run=line=>{const[c,...r]=line.split(/\s+/),a=r.join(' ').replace(/["'\/]/g,'');
+  if(c==='help')return 'ls              list the sections\ncd <section>    go to a section\ngrep <word>     search the publications\nwhoami          who are you?\ndecode          show the real photo\nclear           clean the screen';
+  if(c==='ls')return secs.map(s=>s+'/').join('  ');
+  if(c==='cd'||c==='cat'||c==='open'){if(!a||a==='~'||a==='..'){scrollTo(0,0);return ''}const s=secs.find(x=>x.startsWith(a.toLowerCase()));if(s){go(s);return ''}return c+': '+a+': No such file or directory'}
+  if(c==='grep')return a?grep(a):'usage: grep <word>';
+  if(c==='whoami')return 'guest. If you are a student, try: cd theses';
+  if(c==='decode'||c==='xxd'){flip();return ''}
+  if(c==='sudo')return 'guest is not in the sudoers file. This incident will be reported.';
+  if(c==='rm')return 'rm: permission denied. Nice try.';
+  if(c==='exit')return 'There is no escape.';
+  return c+': command not found. Try: help'};
+$('tf').addEventListener('submit',e=>{e.preventDefault();const l=cmd.value.trim();if(!l)return;hist.push(l);at=hist.length;cmd.value='';
+  if(l==='clear'){out.textContent='';return}
+  const o=run(l);out.textContent+=(out.textContent?'\n':'')+'$ '+l+(o?'\n'+o:'');out.scrollTop=out.scrollHeight});
+cmd.addEventListener('keydown',e=>{if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;e.preventDefault();at=Math.max(0,Math.min(hist.length,at+(e.key==='ArrowUp'?-1:1)));cmd.value=hist[at]||''});
+}
+</script>
+</body>
+</html>
