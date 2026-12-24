@@ -290,15 +290,26 @@ const quotes=[
   ['Program testing can be used to show the presence of bugs, but never to show their absence!','Edsger W. Dijkstra, 1970'],
   ['All models are wrong, but some are useful.','George Box'],
   ['We can only see a short distance ahead, but we can see plenty there that needs to be done.','Alan Turing, 1950']];
-let last=-1;
-const fortune=()=>{let i;do i=Math.floor(Math.random()*quotes.length);while(i===last);last=i;return quotes[i][0]+'\n    -- '+quotes[i][1]};
+const movies=[
+  ['There is no spoon.','The Matrix, 1999'],
+  ['These aren’t the droids you’re looking for.','Obi-Wan Kenobi, Star Wars: A New Hope, 1977'],
+  ['Do. Or do not. There is no try.','Yoda, The Empire Strikes Back, 1980'],
+  ['It’s a trap!','Admiral Ackbar, Return of the Jedi, 1983'],
+  ['The needs of the many outweigh the needs of the few.','Spock, Star Trek II: The Wrath of Khan, 1982'],
+  ['Hello, computer.','Scotty talking to a mouse, Star Trek IV: The Voyage Home, 1986'],
+  ['Resistance is futile.','The Borg, Star Trek: First Contact, 1996'],
+  ['I can do this all day.','Steve Rogers, Captain America: The First Avenger, 2011'],
+  ['That’s my secret, Captain: I’m always angry.','Bruce Banner, The Avengers, 2012'],
+  ['The hardest choices require the strongest wills.','Thanos, Avengers: Infinity War, 2018']];
+let last;
+const fortune=w=>{const l=w==='movies'?movies:w==='classics'?quotes:[...quotes,...movies];let q;do q=l[Math.floor(Math.random()*l.length)];while(q===last);last=q;return q[0]+'\n    -- '+q[1]};
 const run=line=>{const[c,...r]=line.split(/\s+/),a=r.join(' ').replace(/["'\/]/g,'');
-  if(c==='help')return 'ls              list the sections\ncd <section>    go to a section\ngrep <word>     search the publications\nwhoami          who are you?\nfortune         a random quote\ndecode          show the real photo\nclear           clean the screen';
+  if(c==='help')return 'ls              list the sections\ncd <section>    go to a section\ngrep <word>     search the publications\nwhoami          who are you?\nfortune         a random quote (or: fortune movies)\ndecode          show the real photo\nclear           clean the screen';
   if(c==='ls')return secs.map(s=>s+'/').join('  ');
   if(c==='cd'||c==='cat'||c==='open'){if(!a||a==='~'||a==='..'){scrollTo(0,0);return ''}const s=secs.find(x=>x.startsWith(a.toLowerCase()));if(s){go(s);return ''}return c+': '+a+': No such file or directory'}
   if(c==='grep')return a?grep(a):'usage: grep <word>';
   if(c==='whoami')return 'guest. If you are a student, try: cd theses';
-  if(c==='fortune')return fortune();
+  if(c==='fortune')return fortune(a.toLowerCase());
   if(c==='decode'||c==='xxd'){flip();return ''}
   if(c==='sudo')return 'guest is not in the sudoers file. This incident will be reported.';
   if(c==='rm')return 'rm: permission denied. Nice try.';
