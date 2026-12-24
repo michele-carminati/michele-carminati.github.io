@@ -282,17 +282,29 @@ dec.addEventListener('click',flip);
 const secs=['news','research','lab','publications','projects','teaching','theses','contact'];
 const go=s=>$(s).scrollIntoView();
 const grep=w=>{$('q').value=w;document.querySelector('#bar [data-k=all]').click();go('publications');return $('count').textContent};
+const quotes=[
+  ['Security is a process, not a product.','Bruce Schneier'],
+  ['You can’t trust code that you did not totally create yourself.','Ken Thompson, 1984'],
+  ['The enemy knows the system.','Claude Shannon, 1949'],
+  ['Beware of bugs in the above code; I have only proved it correct, not tried it.','Donald Knuth, 1977'],
+  ['Program testing can be used to show the presence of bugs, but never to show their absence!','Edsger W. Dijkstra, 1970'],
+  ['All models are wrong, but some are useful.','George Box'],
+  ['We can only see a short distance ahead, but we can see plenty there that needs to be done.','Alan Turing, 1950']];
+let last=-1;
+const fortune=()=>{let i;do i=Math.floor(Math.random()*quotes.length);while(i===last);last=i;return quotes[i][0]+'\n    -- '+quotes[i][1]};
 const run=line=>{const[c,...r]=line.split(/\s+/),a=r.join(' ').replace(/["'\/]/g,'');
-  if(c==='help')return 'ls              list the sections\ncd <section>    go to a section\ngrep <word>     search the publications\nwhoami          who are you?\ndecode          show the real photo\nclear           clean the screen';
+  if(c==='help')return 'ls              list the sections\ncd <section>    go to a section\ngrep <word>     search the publications\nwhoami          who are you?\nfortune         a random quote\ndecode          show the real photo\nclear           clean the screen';
   if(c==='ls')return secs.map(s=>s+'/').join('  ');
   if(c==='cd'||c==='cat'||c==='open'){if(!a||a==='~'||a==='..'){scrollTo(0,0);return ''}const s=secs.find(x=>x.startsWith(a.toLowerCase()));if(s){go(s);return ''}return c+': '+a+': No such file or directory'}
   if(c==='grep')return a?grep(a):'usage: grep <word>';
   if(c==='whoami')return 'guest. If you are a student, try: cd theses';
+  if(c==='fortune')return fortune();
   if(c==='decode'||c==='xxd'){flip();return ''}
   if(c==='sudo')return 'guest is not in the sudoers file. This incident will be reported.';
   if(c==='rm')return 'rm: permission denied. Nice try.';
   if(c==='exit')return 'There is no escape.';
   return c+': command not found. Try: help'};
+out.textContent='$ fortune\n'+fortune();
 $('tf').addEventListener('submit',e=>{e.preventDefault();const l=cmd.value.trim();if(!l)return;hist.push(l);at=hist.length;cmd.value='';
   if(l==='clear'){out.textContent='';return}
   const o=run(l);out.textContent+=(out.textContent?'\n':'')+'$ '+l+(o?'\n'+o:'');out.scrollTop=out.scrollHeight});
